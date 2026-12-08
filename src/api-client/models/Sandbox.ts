@@ -48,7 +48,7 @@ export interface Sandbox {
      * @type {number}
      * @memberof Sandbox
      */
-    mem?: number;
+    memMB?: number;
     /**
      * Disk size in MiB
      * @type {number}
@@ -104,7 +104,7 @@ export interface Sandbox {
      */
     nodeId?: string;
     /**
-     * Ports exposed through the public gateway. Empty when the sandbox is not publicly reachable.
+     * Sandbox ports exposed through the public gateway. Empty when the sandbox is not publicly reachable.
      * @type {Array<number>}
      * @memberof Sandbox
      */
@@ -152,7 +152,7 @@ export function SandboxFromJSONTyped(json: any, ignoreDiscriminator: boolean): S
         'name': json['name'] == null ? undefined : json['name'],
         'image': json['image'] == null ? undefined : json['image'],
         'cpu': json['cpu'] == null ? undefined : json['cpu'],
-        'mem': json['mem'] == null ? undefined : json['mem'],
+        'memMB': json['memMB'] == null ? undefined : json['memMB'],
         'diskMB': json['diskMB'] == null ? undefined : json['diskMB'],
         'status': json['status'] == null ? undefined : json['status'],
         'createdAt': json['createdAt'] == null ? undefined : (new Date(json['createdAt'])),
@@ -182,7 +182,7 @@ export function SandboxToJSONTyped(value?: Sandbox | null, ignoreDiscriminator: 
         'name': value['name'],
         'image': value['image'],
         'cpu': value['cpu'],
-        'mem': value['mem'],
+        'memMB': value['memMB'],
         'diskMB': value['diskMB'],
         'status': value['status'],
         'createdAt': value['createdAt'] == null ? value['createdAt'] : value['createdAt'].toISOString(),

@@ -44,7 +44,7 @@ export default class VRSandbox {
   public readonly id: string;
   public readonly name: string;
   public readonly cpu: number;
-  public readonly mem: number;
+  public readonly memMB: number;
   public readonly orgId: string;
   public readonly createdAt: Date;
   public readonly createdBy: string;
@@ -54,7 +54,10 @@ export default class VRSandbox {
   public readonly nodeId?: string;
   public autoSleep?: boolean;
   public readonly labels?: { [key: string]: string };
+  /** Guest ports published through the public gateway. */
   public readonly publishPorts?: number[];
+  /** @deprecated Use `publishPorts`. */
+  public readonly ports?: number[];
   public readonly fs: FS;
   public readonly pty: PTY;
   public readonly interpreter: CodeInterpreter;
@@ -75,7 +78,7 @@ export default class VRSandbox {
     if (!sandbox.cpu) {
       throw new Error('Sandbox CPU is required');
     }
-    if (!sandbox.mem) {
+    if (!sandbox.memMB) {
       throw new Error('Sandbox memory is required');
     }
     if (!sandbox.orgId) {
@@ -94,7 +97,7 @@ export default class VRSandbox {
     this.id = sandbox.id;
     this.name = sandbox.name;
     this.cpu = sandbox.cpu;
-    this.mem = sandbox.mem;
+    this.memMB = sandbox.memMB;
     this.orgId = sandbox.orgId;
     this.createdAt = sandbox.createdAt;
     this.createdBy = sandbox.createdBy;
@@ -105,6 +108,7 @@ export default class VRSandbox {
     this.autoSleep = sandbox.autoSleep;
     this.labels = sandbox.labels;
     this.publishPorts = sandbox.publishPorts;
+    this.ports = sandbox.publishPorts;
     this.config = configForNode(config, sandbox.nodeId);
     this.fs = new FS(sandbox.id, this.config);
     this.pty = new PTY(sandbox.id, this.config);

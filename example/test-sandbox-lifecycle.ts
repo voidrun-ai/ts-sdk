@@ -6,7 +6,7 @@ async function main() {
   const sandbox = await vr.createSandbox({
     // name: 'test',
     // cpu: 1,
-    // mem: 1024,
+    // memMB: 1024,
     // orgId: '123',
     // envVars: {
     //     DEBUG: 'true',

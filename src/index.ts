@@ -11,6 +11,7 @@ import {
 import { constants } from './constants.js';
 import VRSandbox from './Sandbox.js';
 import type { SandboxOptions, VoidRunConfig } from './types.js';
+import { normalizePublishPorts } from './utils/publishPorts.js';
 import { wrapRequest } from './utils/runtime.js';
 
 export type {
@@ -44,6 +45,14 @@ export type {
   PtySessionInfo,
   SandboxPublicURL,
 } from './types.js';
+// Export node-URL + port helpers
+export {
+  apiBaseDomainFromHost,
+  isIpLiteral,
+  nodeApiBaseURL,
+} from './utils/nodeUrl.js';
+export type { PortsInput } from './utils/publishPorts.js';
+export { normalizePublishPorts } from './utils/publishPorts.js';
 
 export class VoidRun {
   private readonly apiKey: string;
@@ -76,7 +85,7 @@ export class VoidRun {
     const {
       name,
       cpu,
-      mem,
+      memMB,
       orgId,
       image,
       sync,
@@ -86,6 +95,7 @@ export class VoidRun {
       region,
       labels,
       publishPorts,
+      ports,
     } = options;
 
     const response = await wrapRequest<CreateSandbox201Response>(
@@ -94,7 +104,7 @@ export class VoidRun {
           name: name || 'sdbx-' + Date.now(),
           image: image || constants.defaultSandboxImage,
           cpu: cpu || constants.defaultSandboxCpu,
-          mem: mem || constants.defaultSandboxMem,
+          memMB: memMB || constants.defaultSandboxMem,
           orgId: orgId || '',
           sync: sync ?? true,
           userId: userId || '',
@@ -102,7 +112,7 @@ export class VoidRun {
           autoSleep: autoSleep,
           region: region,
           labels: labels,
-          publishPorts: publishPorts,
+          publishPorts: normalizePublishPorts(publishPorts ?? ports),
         },
       }),
     );

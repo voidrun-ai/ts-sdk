@@ -110,7 +110,7 @@ An isolated environment where you can execute code, manage files, and run termin
 // Create a sandbox with options
 const sandbox = await vr.createSandbox({
   name: "my-sandbox",       // Optional: Sandbox name
-  mem: 1024,                // Memory in MB (optional, has defaults)
+  memMB: 1024,              // Memory in MB (optional, has defaults)
   cpu: 1,                   // CPU cores (optional, has defaults)
   image: "code",            // Optional: Image name. Common hosted values include code, docker-lite, max, and docker
   envVars: {                // Optional: Environment variables

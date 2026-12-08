@@ -42,7 +42,7 @@ export interface CreateSandboxRequest {
      * @type {number}
      * @memberof CreateSandboxRequest
      */
-    mem?: number;
+    memMB?: number;
     /**
      * Organization that owns the sandbox. When omitted, derived from the authenticated API key (the key's org). When provided, must match the key's organization or the request is rejected.
      * @type {string}
@@ -114,7 +114,7 @@ export function CreateSandboxRequestFromJSONTyped(json: any, ignoreDiscriminator
         'name': json['name'],
         'image': json['image'] == null ? undefined : json['image'],
         'cpu': json['cpu'] == null ? undefined : json['cpu'],
-        'mem': json['mem'] == null ? undefined : json['mem'],
+        'memMB': json['memMB'] == null ? undefined : json['memMB'],
         'orgId': json['orgId'] == null ? undefined : json['orgId'],
         'userId': json['userId'] == null ? undefined : json['userId'],
         'sync': json['sync'] == null ? undefined : json['sync'],
@@ -140,7 +140,7 @@ export function CreateSandboxRequestToJSONTyped(value?: CreateSandboxRequest | n
         'name': value['name'],
         'image': value['image'],
         'cpu': value['cpu'],
-        'mem': value['mem'],
+        'memMB': value['memMB'],
         'orgId': value['orgId'],
         'userId': value['userId'],
         'sync': value['sync'],

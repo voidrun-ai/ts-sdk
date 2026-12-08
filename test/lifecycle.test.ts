@@ -36,7 +36,7 @@ function makeSandbox(fetchApi: typeof globalThis.fetch) {
     id: '65fabc1234567890abcdef12',
     name: 'sb',
     cpu: 1,
-    mem: 1024,
+    memMB: 1024,
     orgId: 'org1',
     createdAt: new Date('2026-01-01T00:00:00Z'),
     createdBy: 'user1',
