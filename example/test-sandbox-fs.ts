@@ -9,7 +9,7 @@ async function main() {
   const sandbox = await vr.createSandbox({
     // name: "fs-suite-" + Date.now(),
     // cpu: 1,
-    // mem: 1024,
+    // memMB: 1024,
     // orgId: "",
     // envVars: {
     //     DEBUG: 'true'

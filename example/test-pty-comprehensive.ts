@@ -21,7 +21,7 @@ async function main() {
     // Create a sandbox
     console.log('🔧 Creating sandbox...');
     const sandbox = await vr.createSandbox({
-      mem: 1024,
+      memMB: 1024,
       cpu: 1,
       envVars: {
         PTY_TEST: 'comprehensive',

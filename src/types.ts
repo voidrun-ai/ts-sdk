@@ -2,7 +2,7 @@ export type SandboxOptions = {
   name?: string;
   image?: string;
   cpu?: number;
-  mem?: number;
+  memMB?: number;
   orgId?: string;
   userId?: string;
   sync?: boolean;
@@ -13,7 +13,14 @@ export type SandboxOptions = {
   autoSleep?: boolean;
   region?: string;
   labels?: Record<string, string>;
+  /** Guest ports to publish through the public gateway. */
   publishPorts?: number[];
+  /**
+   * @deprecated Use `publishPorts`. Legacy shape kept for compatibility; the
+   * `protocol` entry is ignored because the gateway publishes every port over
+   * both HTTP and HTTPS.
+   */
+  ports?: Array<{ protocol?: 'http' | 'tcp'; port: number }> | number[];
 };
 
 export type VoidRunConfig = {

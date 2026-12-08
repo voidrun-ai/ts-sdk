@@ -36,7 +36,7 @@ const example = {
   "envVars": {"DEBUG":"true","LOG_LEVEL":"info"},
   "autoSleep": true,
   "region": eu,
-  "publishPorts": [8080,3000],
+  "publishPorts": [8080, 3000],
   "labels": {"env":"prod","team":"backend"},
 } satisfies CreateSandboxRequest
 

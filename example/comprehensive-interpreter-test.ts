@@ -15,7 +15,7 @@ async function main() {
     sandbox = await vr.createSandbox({
       name: 'code-interpreter-test',
       cpu: 1,
-      mem: 1024,
+      memMB: 1024,
     });
     console.log(`✓ Sandbox created: ${sandbox.id}\n`);
 
