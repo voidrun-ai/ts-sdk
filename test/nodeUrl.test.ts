@@ -9,10 +9,14 @@ import {
   nodeApiBaseURL,
 } from '../src/index.js';
 
-test('pins node handle onto the api base domain', () => {
+test('returns fleet base URL unchanged without rewriting node handle', () => {
   assert.equal(
     nodeApiBaseURL('https://dev-ee-api.vrsbx.icu/api', 't3qk5hhvhg'),
-    'https://t3qk5hhvhg-dev-ee-api.vrsbx.icu/api',
+    'https://dev-ee-api.vrsbx.icu/api',
+  );
+  assert.equal(
+    nodeApiBaseURL('https://api.void-run.com/api/', 't3qk5hhvhg'),
+    'https://api.void-run.com/api',
   );
 });
 

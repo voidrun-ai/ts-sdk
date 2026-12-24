@@ -63,7 +63,7 @@ export class VoidRun {
 
   constructor({ apiKey, baseUrl, orgId }: VoidRunConfig) {
     this.apiKey = apiKey || constants.apiKey || '';
-    this.baseUrl = baseUrl || constants.apiUrl || '';
+    this.baseUrl = (baseUrl || constants.apiUrl || '').replace(/\/+$/, '');
     this.orgId = orgId || '';
 
     if (!this.apiKey) {
@@ -105,9 +105,9 @@ export class VoidRun {
           image: image || constants.defaultSandboxImage,
           cpu: cpu || constants.defaultSandboxCpu,
           memMB: memMB || constants.defaultSandboxMem,
-          orgId: orgId || '',
+          orgId: orgId || this.orgId || undefined,
           sync: sync ?? true,
-          userId: userId || '',
+          userId: userId || undefined,
           envVars: envVars,
           autoSleep: autoSleep,
           region: region,

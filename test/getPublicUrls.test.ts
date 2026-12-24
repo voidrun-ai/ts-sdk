@@ -200,7 +200,7 @@ test('getPublicUrl returns undefined for unknown port', async () => {
   assert.equal(entry, undefined);
 });
 
-test('sandbox APIs pin to {nodeId}-{fleet host}', async () => {
+test('sandbox APIs keep fleet host without rewriting node handle', async () => {
   const { fetchApi, calls } = makeFakeFetch({
     body: envelope([{ port: 8080, url: 'https://s-8080.sb' }]),
   });
@@ -224,6 +224,6 @@ test('sandbox APIs pin to {nodeId}-{fleet host}', async () => {
   await sandbox.getPublicUrls();
   assert.equal(
     calls[0]!.url,
-    'https://t3qk5hhvhg-dev-ee-api.vrsbx.icu/api/sandboxes/65fabc1234567890abcdef12/public-urls',
+    'https://dev-ee-api.vrsbx.icu/api/sandboxes/65fabc1234567890abcdef12/public-urls',
   );
 });

@@ -32,15 +32,14 @@ export class WebSocketClient {
     const baseUrl = this.config.basePath;
     const apiKey = this.config.apiKey;
 
-    const wsBase = baseUrl.replace(/^http/, 'ws');
-
     let keyStr = '';
     if (apiKey) {
       keyStr = await apiKey('X-API-Key');
     }
 
-    // Construct full URL with Base URL + Path + Query Params
-    const fullUrl = `${wsBase}${this.url}?apiKey=${encodeURIComponent(keyStr)}`;
+    const base = baseUrl.replace(/\/+$/, '').replace(/^http/, 'ws');
+    const sep = this.url.includes('?') ? '&' : '?';
+    const fullUrl = `${base}${this.url}${sep}apiKey=${encodeURIComponent(keyStr)}`;
 
     return new Promise((resolve, reject) => {
       try {

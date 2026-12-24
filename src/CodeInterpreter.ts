@@ -77,7 +77,7 @@ export class CodeInterpreter {
 
     // Use streaming execution if handlers are provided
     if (onStdout || onStderr || onError) {
-      await this.executeStreaming(
+      exitCode = await this.executeStreaming(
         command,
         timeout,
         options,
@@ -143,7 +143,8 @@ export class CodeInterpreter {
     options: CodeExecutionOptions,
     stdoutLines: string[],
     stderrLines: string[],
-  ): Promise<void> {
+  ): Promise<number> {
+    let exitCode = 0;
     const fetchApi = this.config.fetchApi ?? fetch;
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
@@ -214,14 +215,17 @@ export class CodeInterpreter {
             options.onStderr?.(data);
           } else if (event === 'exit') {
             try {
-              const exitData = JSON.parse(data);
-              // Store exit code if needed
-            } catch (err) {
+              const exitData = JSON.parse(data) as { exitCode?: number };
+              if (typeof exitData.exitCode === 'number') {
+                exitCode = exitData.exitCode;
+              }
+            } catch {
               // Ignore parse errors
             }
           }
         }
       }
+      return exitCode;
     } catch (error) {
       if (options.onError) {
         options.onError(

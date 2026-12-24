@@ -43,8 +43,10 @@ function configForNode(config: Configuration, nodeId?: string): Configuration {
 export default class VRSandbox {
   public readonly id: string;
   public readonly name: string;
+  public readonly image?: string;
   public readonly cpu: number;
   public readonly memMB: number;
+  public readonly diskMB?: number;
   public readonly orgId: string;
   public readonly createdAt: Date;
   public readonly createdBy: string;
@@ -96,8 +98,10 @@ export default class VRSandbox {
 
     this.id = sandbox.id;
     this.name = sandbox.name;
+    this.image = sandbox.image;
     this.cpu = sandbox.cpu;
     this.memMB = sandbox.memMB;
+    this.diskMB = sandbox.diskMB;
     this.orgId = sandbox.orgId;
     this.createdAt = sandbox.createdAt;
     this.createdBy = sandbox.createdBy;
@@ -308,6 +312,32 @@ export default class VRSandbox {
     options?: CodeExecutionOptions,
   ): Promise<CodeExecutionResult> {
     return this.interpreter.runCode(code, options);
+  }
+
+  /** Replace the guest ports published through the public gateway. */
+  async updatePublishPorts(publishPorts: number[]): Promise<void> {
+    const fetchApi = this.config.fetchApi ?? fetch;
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    };
+    if (this.config.apiKey) {
+      headers['X-API-Key'] = await this.config.apiKey('X-API-Key');
+    }
+
+    const url = `${this.config.basePath}/sandboxes/${this.id}/publish-ports`;
+    const response = await fetchApi(url, {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify({ publishPorts }),
+    });
+
+    if (!response.ok) {
+      const text = await response.text();
+      throw new Error(
+        text || `Failed to update publish ports (status ${response.status})`,
+      );
+    }
   }
 
   /** Public URLs for every port this sandbox publishes. */

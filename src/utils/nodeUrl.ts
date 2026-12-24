@@ -1,27 +1,9 @@
-/** Build https://{nodeId}-{apiBaseDomain}[/api…] from the fleet base URL. */
+/** Return the trimmed fleet API base URL; server-side ownership proxy routes to the owning node. */
 export function nodeApiBaseURL(
   fleetBase: string,
-  nodeId?: string | null,
+  _nodeId?: string | null,
 ): string {
-  const raw = (fleetBase || '').trim();
-  const handle = (nodeId || '').trim().toLowerCase();
-  if (!raw || !handle) return raw;
-
-  const withProto = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
-  let u: URL;
-  try {
-    u = new URL(withProto);
-  } catch {
-    return raw;
-  }
-
-  // A bare IP host cannot take a {handle}- subdomain; keep it as-is.
-  if (isIpLiteral(u.hostname)) return raw;
-
-  const domain = apiBaseDomainFromHost(u.hostname);
-  u.hostname = `${handle}-${domain}`;
-  const path = u.pathname === '/' ? '' : u.pathname.replace(/\/+$/, '');
-  return `${u.origin}${path}${u.search}`;
+  return (fleetBase || '').trim().replace(/\/+$/, '');
 }
 
 /** True for IPv4 or bracketed/literal IPv6 hostnames. */

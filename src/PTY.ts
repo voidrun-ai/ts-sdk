@@ -32,10 +32,18 @@ export class PTY {
   /**
    * Create a new PTY session
    */
-  async createSession() {
+  async createSession(options?: { cols?: number; rows?: number }) {
     return await wrapRequest(
       this.execApi.createPTYSession({
         id: this.sandboxId,
+        ...(options
+          ? {
+              createPTYSessionRequest: {
+                cols: options.cols,
+                rows: options.rows,
+              },
+            }
+          : {}),
       }),
     );
   }
