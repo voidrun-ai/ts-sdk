@@ -57,9 +57,9 @@ export default class VRSandbox {
   public autoSleep?: boolean;
   public readonly labels?: { [key: string]: string };
   /** Guest ports published through the public gateway. */
-  public readonly publishPorts?: number[];
+  public publishPorts?: number[];
   /** @deprecated Use `publishPorts`. */
-  public readonly ports?: number[];
+  public ports?: number[];
   public readonly fs: FS;
   public readonly pty: PTY;
   public readonly interpreter: CodeInterpreter;
@@ -338,6 +338,24 @@ export default class VRSandbox {
         text || `Failed to update publish ports (status ${response.status})`,
       );
     }
+    this.publishPorts = [...publishPorts];
+    this.ports = [...publishPorts];
+  }
+
+  /** Publish an additional guest port through the public gateway. */
+  async addPublishPort(port: number): Promise<void> {
+    if (!Number.isInteger(port) || port < 1 || port > 65535) {
+      throw new RangeError(`publish port out of range 1-65535: ${port}`);
+    }
+    const current = this.publishPorts ?? [];
+    if (current.includes(port)) return;
+    await this.updatePublishPorts([...current, port]);
+  }
+
+  /** Unpublish a guest port from the public gateway. */
+  async removePublishPort(port: number): Promise<void> {
+    const current = this.publishPorts ?? [];
+    await this.updatePublishPorts(current.filter((p) => p !== port));
   }
 
   /** Public URLs for every port this sandbox publishes. */

@@ -47,7 +47,35 @@ test('exposes image and diskMB and sends PATCH publish-ports', async () => {
   );
   assert.equal(seenMethod, 'PATCH');
   assert.deepEqual(JSON.parse(seenBody), { publishPorts: [3000, 8080] });
+  assert.deepEqual(sb.publishPorts, [3000, 8080]);
+  assert.deepEqual(sb.ports, [3000, 8080]);
+
+  await sb.addPublishPort(9000);
+  assert.deepEqual(JSON.parse(seenBody), { publishPorts: [3000, 8080, 9000] });
+  assert.deepEqual(sb.publishPorts, [3000, 8080, 9000]);
+
+  await sb.removePublishPort(8080);
+  assert.deepEqual(JSON.parse(seenBody), { publishPorts: [3000, 9000] });
+  assert.deepEqual(sb.publishPorts, [3000, 9000]);
+  assert.deepEqual(sb.ports, [3000, 9000]);
 
   await sb.updatePublishPorts([]);
   assert.deepEqual(JSON.parse(seenBody), { publishPorts: [] });
+  assert.deepEqual(sb.publishPorts, []);
+  assert.deepEqual(sb.ports, []);
+});
+
+test('addPublishPort validates port range and skips duplicates', async () => {
+  let calls = 0;
+  const sb = makeSandbox(async () => {
+    calls += 1;
+    return new Response(JSON.stringify({ status: 'success' }), { status: 200 });
+  });
+
+  await assert.rejects(() => sb.addPublishPort(0), RangeError);
+  await assert.rejects(() => sb.addPublishPort(70000), RangeError);
+  await sb.addPublishPort(8080);
+  await sb.addPublishPort(8080);
+  assert.equal(calls, 1);
+  assert.deepEqual(sb.publishPorts, [8080]);
 });
